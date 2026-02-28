@@ -1,0 +1,386 @@
+/* ============================================================
+   TORNEOS PRO — Estilos globales
+   Paleta: verde oscuro + negro + blanco + acento lima
+   Fuentes: Bebas Neue (títulos) + Barlow (cuerpo)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&display=swap');
+
+/* Variables */
+:root {
+    --verde:      #1a472a;
+    --verde-med:  #2d6a4f;
+    --verde-claro:#52b788;
+    --lima:       #b5e48c;
+    --negro:      #0a0a0a;
+    --gris-osc:   #1c1c1c;
+    --gris-med:   #2e2e2e;
+    --gris-borde: #3a3a3a;
+    --blanco:     #f4f4f4;
+    --texto:      #e0e0e0;
+    --peligro:    #e63946;
+    --exito:      #52b788;
+    --sidebar-w:  240px;
+    --radius:     8px;
+    --sombra:     0 4px 20px rgba(0,0,0,.4);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--negro);
+    color: var(--texto);
+    min-height: 100vh;
+    display: flex;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+    width: var(--sidebar-w);
+    background: var(--gris-osc);
+    border-right: 1px solid var(--gris-borde);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; left: 0;
+    height: 100vh;
+    z-index: 100;
+}
+
+.sidebar-brand {
+    padding: 28px 20px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--gris-borde);
+}
+
+.brand-icon { font-size: 1.6rem; }
+.brand-text {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    color: var(--lima);
+}
+
+.sidebar-nav {
+    list-style: none;
+    padding: 16px 12px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: var(--radius);
+    color: var(--texto);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: .95rem;
+    transition: background .2s, color .2s;
+}
+.nav-link:hover    { background: var(--gris-med); color: var(--lima); }
+.nav-link.active   { background: var(--verde); color: var(--lima); }
+.nav-icon          { font-size: 1.1rem; }
+
+.sidebar-footer {
+    padding: 16px 20px;
+    border-top: 1px solid var(--gris-borde);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.user-name  { font-size: .85rem; color: #888; }
+.btn-logout {
+    background: transparent;
+    border: 1px solid var(--peligro);
+    color: var(--peligro);
+    padding: 7px 14px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-size: .85rem;
+    text-align: center;
+    transition: background .2s, color .2s;
+}
+.btn-logout:hover { background: var(--peligro); color: #fff; }
+
+/* ── MAIN CONTENT ── */
+.main {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    padding: 32px 36px;
+    min-height: 100vh;
+}
+
+.page-header {
+    margin-bottom: 28px;
+}
+.page-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+    color: var(--blanco);
+    line-height: 1;
+}
+.page-subtitle {
+    color: #888;
+    font-size: .9rem;
+    margin-top: 4px;
+}
+
+/* ── TARJETAS ── */
+.card {
+    background: var(--gris-osc);
+    border: 1px solid var(--gris-borde);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--sombra);
+}
+
+/* ── BOTONES ── */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 20px;
+    border-radius: var(--radius);
+    font-family: 'Barlow', sans-serif;
+    font-size: .9rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: opacity .2s, transform .1s;
+}
+.btn:hover  { opacity: .85; }
+.btn:active { transform: scale(.97); }
+
+.btn-primary   { background: var(--verde-claro); color: var(--negro); }
+.btn-secondary { background: var(--gris-med); color: var(--texto); border: 1px solid var(--gris-borde); }
+.btn-danger    { background: var(--peligro); color: #fff; }
+.btn-sm        { padding: 6px 14px; font-size: .82rem; }
+
+/* ── FORMULARIOS ── */
+.form-group    { margin-bottom: 18px; }
+.form-label    { display: block; margin-bottom: 6px; font-size: .88rem; color: #bbb; font-weight: 500; }
+.form-control  {
+    width: 100%;
+    background: var(--gris-med);
+    border: 1px solid var(--gris-borde);
+    color: var(--blanco);
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    font-family: 'Barlow', sans-serif;
+    font-size: .95rem;
+    transition: border-color .2s;
+}
+.form-control:focus {
+    outline: none;
+    border-color: var(--verde-claro);
+}
+.form-control option { background: var(--gris-med); }
+
+/* ── TABLA ── */
+.table-wrapper { overflow-x: auto; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .92rem;
+}
+thead th {
+    background: var(--verde);
+    color: var(--lima);
+    font-family: 'Bebas Neue', cursive;
+    letter-spacing: 1px;
+    font-size: 1rem;
+    padding: 12px 16px;
+    text-align: left;
+}
+tbody tr {
+    border-bottom: 1px solid var(--gris-borde);
+    transition: background .15s;
+}
+tbody tr:hover { background: var(--gris-med); }
+tbody td       { padding: 12px 16px; }
+.text-center   { text-align: center; }
+.text-right    { text-align: right; }
+
+/* Posiciones especiales */
+.pos-1 td:first-child { border-left: 3px solid gold; }
+.pos-2 td:first-child { border-left: 3px solid silver; }
+.pos-3 td:first-child { border-left: 3px solid #cd7f32; }
+.zona-descenso td:first-child { border-left: 3px solid var(--peligro); }
+
+/* ── BADGES ── */
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: .78rem;
+    font-weight: 600;
+}
+.badge-liga      { background: #1e3a5f; color: #90cdf4; }
+.badge-elim      { background: #4a1942; color: #f6a6f8; }
+.badge-grupos    { background: #1a472a; color: var(--lima); }
+.badge-config    { background: #333; color: #aaa; }
+.badge-curso     { background: #1a3a1a; color: var(--exito); }
+.badge-finalizado{ background: #2a1a1a; color: #f99; }
+.badge-amarilla  { background: #f4c542; color: #000; }
+.badge-roja      { background: var(--peligro); color: #fff; }
+
+/* ── ALERTAS ── */
+.alert {
+    padding: 12px 18px;
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    font-size: .92rem;
+}
+.alert-success { background: #1a2f1a; border: 1px solid var(--exito); color: var(--exito); }
+.alert-error   { background: #2f1a1a; border: 1px solid var(--peligro); color: var(--peligro); }
+
+/* ── GRID DASHBOARD ── */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin-bottom: 32px;
+}
+.stat-card {
+    background: var(--gris-osc);
+    border: 1px solid var(--gris-borde);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.stat-number {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2.4rem;
+    color: var(--lima);
+    line-height: 1;
+}
+.stat-label { font-size: .82rem; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+
+/* ── LOGIN ── */
+.login-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 20% 50%, rgba(26,71,42,.6) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(82,183,136,.15) 0%, transparent 50%),
+        var(--negro);
+}
+.login-box {
+    width: 100%;
+    max-width: 420px;
+    background: var(--gris-osc);
+    border: 1px solid var(--gris-borde);
+    border-radius: 12px;
+    padding: 40px 36px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.6);
+    animation: fadeUp .5s ease both;
+}
+.login-logo {
+    text-align: center;
+    margin-bottom: 28px;
+}
+.login-logo .icon { font-size: 3rem; display: block; }
+.login-logo h1 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2rem;
+    letter-spacing: 3px;
+    color: var(--lima);
+    margin-top: 6px;
+}
+.login-logo p { color: #888; font-size: .85rem; }
+
+/* ── ANIMACIONES ── */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+.fade-in { animation: fadeIn .4s ease both; }
+
+/* ── BRACKET (eliminación) ── */
+.bracket {
+    display: flex;
+    gap: 40px;
+    overflow-x: auto;
+    padding-bottom: 16px;
+}
+.bracket-ronda {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 180px;
+}
+.bracket-ronda h4 {
+    font-family: 'Bebas Neue', cursive;
+    color: var(--lima);
+    letter-spacing: 1px;
+    font-size: 1rem;
+    text-align: center;
+    margin-bottom: 4px;
+}
+.bracket-partido {
+    background: var(--gris-med);
+    border: 1px solid var(--gris-borde);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+.bracket-equipo {
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-between;
+    font-size: .88rem;
+    border-bottom: 1px solid var(--gris-borde);
+}
+.bracket-equipo:last-child { border-bottom: none; }
+.bracket-equipo.ganador    { background: var(--verde); color: var(--lima); font-weight: 600; }
+.bracket-gol               { font-weight: 700; }
+
+/* ── SELECTOR DE EQUIPOS (chips) ── */
+.equipos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+}
+.equipo-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--gris-med);
+    border: 2px solid var(--gris-borde);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+    user-select: none;
+}
+.equipo-chip input[type="checkbox"] { display: none; }
+.equipo-chip:hover                  { border-color: var(--verde-claro); }
+.equipo-chip.seleccionado           { border-color: var(--lima); background: rgba(181,228,140,.1); }
+.equipo-chip .chip-nombre           { font-size: .88rem; font-weight: 500; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+    .sidebar { width: 60px; }
+    .brand-text, .nav-link span:not(.nav-icon), .sidebar-footer .user-name,
+    .sidebar-footer .btn-logout { display: none; }
+    .main { margin-left: 60px; padding: 20px 16px; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+}
